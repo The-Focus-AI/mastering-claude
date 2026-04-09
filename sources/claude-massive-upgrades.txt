@@ -1,0 +1,1083 @@
+TRANSCRIPT
+==========
+
+[00:00:00]
+Ad: No
+Speaker: Presenter
+Tone: professional
+
+Today on the AI Daily Brief, how to use all of Claude's massive new upgrades. The AI Daily Brief is a daily podcast and video about the most important news and discussions in AI.
+
+---
+
+[00:00:15]
+Ad: No
+Speaker: Presenter
+Tone: friendly
+
+All right friends, quick announcements before we dive in.
+
+---
+
+[00:00:18]
+Ad: Yes
+Speaker: Presenter
+Tone: professional
+
+First of all, thank you to today's sponsors: Recall.ai, Assembly, PromptQL, and Bitzy. To get an ad-free version of the show, go to patreon.com/aidailybrief or you can subscribe at Apple Podcasts. To learn about sponsoring the show, send us a note at sponsors@aidailybrief.ai. We are getting very close to full with Q2 spots, so if you're promoting, for example, a launch or anything in the near future, it is definitely a good time to reach out.
+
+---
+
+[00:00:50]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Now, one more note on today's show. Yesterday was kind of a big politics and society episode. Today we're running all the way in the other direction with something a lot more practical. There have been so many new things that have come out for Claude Code and Claude Co-work that it was time to go through them all, and it ended up running quite long so we will end up not doing the headlines today. We will be back with a normal headlines episode tomorrow.
+
+---
+
+[00:01:13]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+Two more things to quickly flag before we get into that. First, Agent Madness is live. The round of 64 is going. Hundreds of you have voted, and voting will close for this first round at the end of the day on Thursday, March 26th. So go to agentmadness.ai to check that out.
+
+---
+
+[00:01:36]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+And finally, I'm noticing that I'm doing a lot more little companion experiences with these episodes. And so as of today, we're launching play.aidailybrief.ai, which is where all of those fun little experiences live. For example, today you can find the checklist of things to try with Claude right now. And again, that'll live at play.aidailybrief.ai.
+
+---
+
+[00:01:56]
+Ad: No
+Speaker: Presenter
+Tone: professional
+
+With all that out of the way, let's talk about all the cool new things you can do with Claude.
+
+---
+
+[00:02:03]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Every other day or so for the last month, there has been some part of the headlines where Claude launched some new feature or upgrade for Claude Code or Claude Co-worker or some other part of the Claude ecosystem. And at this point, it has officially gotten to the point where we needed to do a full-on retrospective of everything that has launched over the last month or so to help you guys map out and figure out how to use all of these big new upgrades.
+
+---
+
+[00:02:30]
+Ad: No
+Speaker: Presenter
+Tone: analytical
+
+Now, of course, this comes in a specific lineage of updates. Step one was the models. The Opus 4.5, GPT-5.2 generation of models that came about at the end of last year catapulted us into a new capability era that Opus 4.6, GPT-5.3 Codex and GPT-5.4 have continued.
+
+---
+
+[00:02:50]
+Ad: No
+Speaker: Presenter
+Tone: analytical
+
+Step two of course was the unlock that OpenClaude represented. It was a harness that brought with it a whole bunch of concepts and user interaction patterns and behavior sets that made building your own agents and agent teams all of a sudden more viable and more realistic.
+
+---
+
+[00:03:00]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+The people saying let them cook are feeling pretty vindicated right now. The Claude-ification of Claude, maybe we'll call it the Claude-ification, kicked off at the end of February with Remote Control. Remote Control was a way to bring Claude Code specifically to your mobile experience. Both the mobile capabilities of open Claude as well as its ability to bridge between different types of devices were some of the parts of that system that people were most excited about. And so it wasn't all that surprising to see Claude Code jump on that first. What's more, even outside of open Claude, this is such a natural extension of the product that you gotta imagine that this would have happened anyway.
+
+---
+
+[00:03:07]
+Ad: No
+Speaker: Presenter
+Tone: analytical
+
+Step three has been the absolute race ever since OpenClaude blew up to bring those types of features to all the other AI products. This Claudification trend has been one of the big themes ever since OpenClaude launched.
+
+---
+
+[00:03:20]
+Ad: No
+Speaker: Presenter
+Tone: reflective
+
+Now, when OpenClaude's founder Peter Steinberger was hired by OpenAI, some people jumped in to say that Anthropic had made a big goof by not bringing him over there. Others' response was a little bit closer to, 'I don't know man, let's let them cook and see what happens.' And certainly you have to think...
+
+---
+
+[00:03:32]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+The way that remote control works is that you start your task in your Claude Code terminal session and then you can pick it up and continue working from your phone. Now, there's nothing happening in the cloud here. Basically when you've started that remote control session on your machine, Claude is going to continue to run locally that entire time. That gives remote control the ability to use your full environment including your file system, MCP servers, tools, and product configurations, and you can go back and forth interchangeably.
+
+---
+
+[00:03:58]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+In the docs they write, 'Unlike Claude Code on the web, which runs on cloud infrastructure, remote control sessions run directly on your machine and interact with your local file system. The web and mobile interfaces are just a window into that local session.' There are three ways to start a remote control session. You can start a dedicated remote control server by navigating to the specific project directory you want to work on and running the Claude remote control command. From there, Claude will display a session URL that you can use to connect from another device. You can also press your space bar to get a QR code that you can access from your phone.
+
+---
+
+[00:04:31]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+An interactive session basically means that you have your option of going back between using terminal as you normally would with Claude Code or using the remote session. So basically the difference with server mode is that on server mode, you're just using your mobile device to control Claude Code, whereas interactive you can go back and forth. Finally, if you are already in a Claude Code session and you want to move to remote, you can use the /remote-control command or /rc, and this is going to once again display either a URL or QR code that you can use to connect from another device.
+
+---
+
+[00:04:58]
+Ad: No
+Speaker: Presenter
+Tone: positive
+
+First impressions were positive. Prominent solopreneur Peter Levels wrote, 'Claude remote control is extremely nice. Can edit on macOS or iOS in Claude app on my production server from anywhere.' He basically compared it favorably to an SSH session, which would be another more technically complex way to log into your local device to control it while on the go.
+
+---
+
+[00:05:27]
+Ad: No
+Speaker: Presenter
+Tone: positive
+
+Roman Mirzoyan writes, 'Yesterday I fixed two bugs and then released an app update to the App Store without touching my laptop and having a walk for half a day.'
+
+---
+
+[00:05:41]
+Ad: No
+Speaker: Presenter
+Tone: reflective
+
+Now as time has gone on, people started to realize that this was a bigger shift than they might have originally thought. Gagan Saluja writes, 'Claude Code remote control just clicked for me. You kick off a task in the terminal, then pick it up from your phone on a walk. That's not a productivity feature. That's a relationship shift. You stop thinking of it as a tool you operate and start thinking of it as something you delegate to and check in with. Different mental model entirely.' I think that that's right and I think that most people are still just slowly coming to that realization because it's one you kind of have to live, not just hear about.
+
+---
+
+[00:05:57]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Next up, a couple weeks later we got a different way to interact with Claude from afar. This feature—
+
+---
+
+[00:06:00]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+It's big news for Claude Co-work and called Dispatch.
+
+---
+
+[00:06:03]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Anthropic's Felix Riesberg writes: We're shipping a new feature in Claude Co-work as a research preview that I'm excited about. Dispatch. One persistent conversation with Claude that runs on your computer. Message it from your phone, come back to finished work. Felix then went on to explain a little bit further.
+
+---
+
+[00:06:18]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+Because it's co-work he writes, Claude runs code in a sandbox on your machine. Your files stay local, you approve what Claude touches before it acts. It feels pretty magical to give Claude a mission on my computer and get occasional updates like creating reports from internal dashboards or finding me a better seat on my next flight. Everything Claude can do on your computer, files, browsers, tools are reachable from wherever you are. Now one constraint Felix writes is that your desktop has to be running.
+
+---
+
+[00:06:42]
+Ad: No
+Speaker: Presenter
+Tone: professional
+
+Claude Co-work PM Noah Zweben also talked about Dispatch. Coolest abilities he writes: one, send files from local machine so you can work on PowerPoints on the go; two, spawn sub-sessions on desktop that you can drill down on; three, chat about any local co-work session.
+
+---
+
+[00:06:56]
+Ad: No
+Speaker: Presenter
+Tone: explanatory
+
+In the docs they explain a little bit more about how this works. Anthropic writes: Instead of starting a new session for each task, you have a single persistent thread with Claude. This thread doesn't reset. Claude retains context from previous tasks so you can pick up where you left off. Message Claude from your phone on the way to work, then follow up from your desktop when you sit down. It's the same conversation, same context wherever you reach it. When you assign a task, Claude figures out what kind of work is needed and spins up the right session. Development tasks run in Claude code, knowledge work runs in Co-work. These sessions appear in their respective sidebars. You can click into any session for details or wait for the result in the thread. Claude messages you the outcome, a spreadsheet, a memo, a comparison table, a pull request, rather than showing you every step of the process. You'll get a push notification on your phone when a task is done or when Claude needs your go-ahead.
+
+---
+
+[00:07:43]
+Ad: No
+Speaker: Presenter
+Tone: engaging
+
+Now like with remote control, the power users who really started to dig into Dispatch found that it was not just a shift in scale, but a shift in kind. Pavel Huron writes: Dispatch didn't fill my dead time, it changed how I structured my day. I went to the jump arena with my kid because I could direct work async from the sidelines. The model isn't grinding gaps, it's design your day differently because the work runs without you sitting in front of it.
+
+---
+
+[00:08:05]
+Ad: No
+Speaker: Presenter
+Tone: passionate
+
+He also wrote an article after 48 hours of experimenting. And one thing that he points out is that Dispatch is not Claude chat on your phone. Dispatch he writes is an orchestrator. From a single conversation on your phone, you spawn and manage multiple co-work task sessions running simultaneously on your desktop. Each session runs independently, its own context, its own file access, its own connectors. Your phone is the command chair, your desktop does the heavy lifting. Think of the difference between texting someone a request and sitting in a control room with multiple screens. Each screen is a task session running on your desktop. Your phone directs them all from one conversation thread.
+
+---
+
+[00:08:40]
+Ad: No
+Speaker: Presenter
+Tone: descriptive
+
+So what are the types of tasks he did? During morning coffee at home, Pavel started with: pull the latest competitor updates and summarize changes since last week, as well as draft the sponsor collaboration page using Notion database. While he was walking the dog, he checked task one, the competitor summary. He followed up with: add a comparison table against our current roadmap. The redirect he points out took 10 seconds one-handed.
+
+---
+
+[00:09:00]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+While in the passenger seat with his wife driving, he reviewed the new sponsor Notion page. Too formal, he said. Pull the engagement metrics from the last campaign and make the value proposition sharper. He also started task three, gap analysis on the article draft. While at the jump arena with his kids, he started working on infographic iterations. Move the icons left, change the color of the third section. Finally, when back at his desk, everything was waiting and he reviewed, adjusted and shipped. Ultimately, he writes the actual direction time across all of these gaps was maybe 25 minutes total. The Claude execution running in parallel was three plus hours of work.
+
+---
+
+[00:09:33]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Ethan Mollick also had a positive experience with dispatch. He writes, after using it a bit, Claude co-worker dispatch covers 90% of what I was trying to use OpenClaw for, but feels far less likely to upload my entire drive to a malware site. What I like better, he writes, easy, much more stable and safe, existing connectors mean better integration with Gmail, browsers, etc. Very good tool use. What's missing for me? The ability to invite Claude to any channel, the heartbeat and proactivity, and the multiple sessions.
+
+---
+
+[00:10:01]
+Ad: Yes
+Speaker: Presenter
+Tone: promotional
+
+Why is there always a meeting bot in your Zoom call? Blame recall.ai. Recall.ai powers the meeting bots and desktop recording apps behind products like Cluly, HubSpot and ClickUp. They handle the hard infrastructure work: capturing clean recordings, transcripts and metadata across Zoom, Google Meet, Microsoft Teams, in-person meetings, and more, so developers don't have to build it themselves. If you're building a meeting note-taker or anything involving conversational data, recall.ai is the API for meeting recording. Get started today with $100 in free credits at recall.ai/aidb. That's recall.ai/aidb.
+
+---
+
+[00:10:40]
+Ad: Yes
+Speaker: Presenter
+Tone: promotional
+
+If you're building anything with voice AI, you need to know about Assembly AI. They've built the best speech-to-text and speech understanding models in the industry, the quiet infrastructure behind products like Granola, Dovetail, Ashby and Cluly. Now, as I've said before, voice is one of the most important modalities of AI. It's the most natural human interface and I think it's a key part of where the next wave of innovation is going to happen. Assembly AI's models lead the field in accuracy and quality so you can actually trust the data your product is built on. And their speech understanding models help you go beyond transcription, uncovering insights, identifying speakers, and surfacing key moments automatically. It's developer-first, no contracts, pay only for what you use, and scales effortlessly. Go to assemblyai.com/brief, grab $50 in free credits, and start building your voice AI product today.
+
+---
+
+[00:11:30]
+Ad: Yes
+Speaker: Presenter
+Tone: promotional
+
+If you're an operator, your day is a non-stop stream of decisions. And most of them require you to look at the data. You don't need another dashboard. You need answers you can trust, fast. But the bottleneck is always the same: the data isn't ready, it's scattered, it's messy, definitions aren't clear, you're waiting on your data team, or waiting on domain experts for clarification and confirmation. That's the bottleneck today's sponsor PromptQL is built to break. PromptQL is a trusted AI analyst for high-frequency decision making. It connects across warehouses, databases, SaaS and internal APIs.
+
+---
+
+[00:12:00]
+Ad: Yes
+Speaker: Presenter
+Tone: energetic
+
+No massive data prep or centralization required. It's built for multiplayer input. Teammates can jump into a thread, correct assumptions and nuance, flag edge cases. Prompt QL turns everyday conversations into a shared context. And if something is ambiguous, it doesn't guess. It escalates to the right expert, captures the correct logic, and gets it right next time. That's how it delivers trust and accuracy. Over time, Prompt QL specializes to your business, like that veteran employee who just knows things. From simple what is questions to complex what if scenarios, you can model impact and stress test decisions before you commit, all through a simple natural language prompt. Prompt QL, the trusted AI analyst for teams with shared context and messy data.
+
+---
+
+[00:12:42]
+Ad: Yes
+Speaker: Presenter
+Tone: energetic
+
+You've tried in-IDE copilots. They're fast but they only see local silos of your code. Leverage these tools across a large enterprise codebase and they quickly become less effective. The fundamental constraint: context. Blitzy solves this with infinite code context, understanding your codebase down to the line-level dependency across millions of lines of code. While copilots help developers write code faster, Blitzy orchestrates thousands of agents that reason across your full codebase. Allow Blitzy to do the heavy lifting, delivering over 80% of every sprint autonomously with rigorously validated code. Blitzy provides a granular list of the remaining work for humans to complete with their copilots. Tackle feature additions, large-scale refactors, legacy modernization, greenfield initiatives, all 5x faster. See the Blitzy difference at blitzy.com. That's B-L-I-T-Z-Y dot com.
+
+---
+
+[00:13:28]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Now if that was all, that would already be a huge amount of new interactive modalities to ingest and change how we were interacting with Claude co-worker and Claude Code. But we are not done yet. Next up we got Claude Code Channels, which is basically Claude Code's answer to the open Claude interaction of talking to it via Telegram. Anthropic's Tyriq writes: 'We just released Claude Code Channels, which allows you to control your Claude Code session through select MCPs, starting with Telegram and Discord.' In the docs they write: 'A channel is an MCP server that pushes events into your running Claude Code session, so Claude can react to things that happen while you're not at the terminal. Channels can be two-way. Claude reads the event and replies back through the same channel like a chat bridge. Unlike integrations that spawn a fresh Claude session or wait to be polled, the event arrives in the session you already have open.' When Larry Valez asked: 'How is this better than Dispatch? Or it's just an alternative to Dispatch?' Tyriq writes: 'We want to give you a lot of different options on how you talk to Claude remotely. Channels is more focused on devs who want something hackable.'
+
+---
+
+[00:14:29]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Now just to add a little bit of clarity here, we see Telegram and we just think about ourselves chatting with Claude Code. But the whole idea of Channels is that it's not just chats from you. Yes, that is one type of interaction, but you can also connect other services like for example Sentry monitoring directly to Claude Code via those channels in Telegram or Discord so that Claude can react even while you're not there. Damien Galarza writes: 'Instead of Claude pulling data via tool calls, channels push events into the session from the outside. CI failures, webhook payloads, monitoring alerts, chat messages.'
+
+---
+
+[00:15:00]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Telegram or Discord. Anything that can send an HTTP post can now reach your running session.
+
+---
+
+[00:15:04]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+And it definitely seems like of these channels is on the farthest end of the technical spectrum.
+
+---
+
+[00:15:09]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Dario on Twitter writes, if you missed it, channels are essentially MCP servers that push events into a Claude code session, letting Claude react to the outside world beyond the terminal.
+
+---
+
+[00:15:18]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+This was the exact missing piece I needed for an idea I've been brewing.
+
+---
+
+[00:15:21]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+My goal was twofold.
+
+---
+
+[00:15:24]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Build a custom orchestration system to spawn Claude code sessions anywhere, Docker, VMs, pods, or locally on my MacBook.
+
+---
+
+[00:15:29]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+And then create a custom app across macOS, iOS, and iPadOS to control these agents on the go.
+
+---
+
+[00:15:34]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+Fast forward to today, just four days after channels dropped, and the iOS app is already up and running.
+
+---
+
+[00:15:39]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+I have so many more ideas on how to tweak and expand this to fit my exact workflow.
+
+---
+
+[00:15:44]
+Ad: No
+Speaker: Presenter
+Tone: reflective
+
+Now at this point, you'd be forgiven for getting a little confused cause we're talking about all these new ways to use Claude code working in Claude code remotely, all with slight variations on the theme.
+
+---
+
+[00:15:52]
+Ad: No
+Speaker: Presenter
+Tone: encouraging
+
+This is kind of why you're gonna want to go hack at all of these to understand how they fit your own use cases.
+
+---
+
+[00:15:57]
+Ad: No
+Speaker: Presenter
+Tone: analytical
+
+But I think one big takeaway is an aggregate massive shift in how Anthropic is imagining how you're going to be working with Claude in the future.
+
+---
+
+[00:16:04]
+Ad: No
+Speaker: Presenter
+Tone: explanatory
+
+And effectively the idea is an always-on, context-maintaining, persistent interactive orchestration experience
+
+---
+
+[00:16:13]
+Ad: No
+Speaker: Presenter
+Tone: explanatory
+
+where work is happening all the time even when you're not doing it, with the right way to interact with that work from wherever you are and whatever your use case is.
+
+---
+
+[00:16:18]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+In addition to those features, we also saw Anthropic go after parity with Open Claude when it came to scheduling tasks.
+
+---
+
+[00:16:23]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+At the end of February, co-work got scheduled tasks, think a morning briefing, weekly spreadsheet updates, or Friday team presentations.
+
+---
+
+[00:16:28]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Then about a week and a half later, we got local scheduled tasks in Claude code desktop.
+
+---
+
+[00:16:32]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Tarek said that his favorite use case is to ask it to check error logs every few hours and create PRs for any actionable errors.
+
+---
+
+[00:16:38]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Now because these tasks are local, they run as long as your computer is awake.
+
+---
+
+[00:16:44]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+But then a couple weeks after that, we got recurring cloud-based tasks.
+
+---
+
+[00:16:49]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Noah Sveben writes, set a repo or repos, a schedule, and a prompt.
+
+---
+
+[00:16:53]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Claude runs it via cloud infra on your schedule so you don't need to keep Claude code running on your local machine.
+
+---
+
+[00:16:58]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+He said that so far the Claude code team had found it useful for things like sweeping through open PRs, building features from approved issues,
+
+---
+
+[00:17:05]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+analyzing CI failures overnight, and syncing docs based on newly merged PRs.
+
+---
+
+[00:17:09]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+And if you're wondering if this had to do with Open Claude,
+
+---
+
+[00:17:13]
+Ad: No
+Speaker: Presenter
+Tone: humorous
+
+in another tweet, Noah said, some might say I built this because I couldn't figure out how to set up my Mac mini.
+
+---
+
+[00:17:17]
+Ad: No
+Speaker: Presenter
+Tone: excited
+
+And yet, in terms of sheer consumer excitement, all of these were just prelude to what was announced on Monday night.
+
+---
+
+[00:17:23]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+The official Claude account on Twitter writes,
+
+---
+
+[00:17:27]
+Ad: No
+Speaker: Presenter
+Tone: serious
+
+you can now enable Claude to use your computer to complete tasks.
+
+---
+
+[00:17:33]
+Ad: No
+Speaker: Presenter
+Tone: explanatory
+
+It opens your app, navigates your browser, fills in spreadsheets, anything you'd do sitting at your desk.
+
+---
+
+[00:17:37]
+Ad: No
+Speaker: Presenter
+Tone: surprised
+
+About 16 hours after that tweet went live, 40 million people have viewed it.
+
+---
+
+[00:17:44]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+62,000 people have bookmarked it and the chatter is overwhelming.
+
+---
+
+[00:17:49]
+Ad: No
+Speaker: Presenter
+Tone: excited
+
+Anthropic's Felix Riesenberg writes, today we're releasing a feature that allows Claude to control your computer.
+
+---
+
+[00:17:55]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Mouse, keyboard, and screen giving it the ability to use any app. Now he also points out that these
+
+---
+
+[00:18:00]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Features shouldn't be viewed in isolation. Felix writes, I believe this is especially useful if used with Dispatch, which allows you to remotely control Claude on your computer while you're away.
+
+---
+
+[00:18:09]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+In their announcement blog, Anthropic writes, when Claude doesn't have access to the tools it needs, it will point, click, and navigate what's on your screen to perform the task itself.
+
+---
+
+[00:18:16]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+It can open files, use the browser, and run dev tools automatically with no setup required.
+
+---
+
+[00:18:21]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+When using your computer, they say, Claude will reach for the most precise tool first, starting with existing connectors to services like Slack or Google Calendar.
+
+---
+
+[00:18:29]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+However, when Claude finds that there is not a connector set up, it can control browser, mouse, keyboard, and screen to complete different tasks.
+
+---
+
+[00:18:34]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Now, as you might be thinking right now, this kind of supercharges those features like Dispatch.
+
+---
+
+[00:18:39]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Anthropic agrees, writing, with Dispatch, you can tell Claude to automatically check your emails every morning or post some metrics every week, or spin up a Claude coworker, Claude code session for a report or a pull request.
+
+---
+
+[00:18:52]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Claude's new computer use capability makes Dispatch even more helpful. Now, Claude can use your computer on your behalf while you're away.
+
+---
+
+[00:18:59]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+For example, to create a morning briefing while you're on the train, make changes in your IDE, run tests and put up a PR, or keep your 3D printing project moving according to your initial plan.
+
+---
+
+[00:19:10]
+Ad: No
+Speaker: Presenter
+Tone: neutral
+
+A lot of the initial response was fairly breathless.
+
+---
+
+[00:19:14]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+Suhail Doshi writes, Claude can now control your entire computer with one prompt, forever.
+
+---
+
+[00:19:19]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+You tell it scan my email every morning once and it just does it, forever.
+
+---
+
+[00:19:23]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+It can also open apps, edit spreadsheets, move files, batch process 150 photos in Photoshop, export PDFs, all of it.
+
+---
+
+[00:19:31]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+You could also start a task from your phone, go to dinner, come back to finish work like nothing happened.
+
+---
+
+[00:19:37]
+Ad: No
+Speaker: Presenter
+Tone: enthusiastic
+
+Anthropic is giving us the full desktop agent that uses the actual screen, mouse, and keyboard. Not a sandbox, not a simulation. Your real Jarvis.
+
+---
+
+[00:19:46]
+Ad: No
+Speaker: Presenter
+Tone: excited
+
+This is absolutely insane. The LLM era is over.
+
+---
+
+[00:19:49]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Gagan again, who we heard from earlier, writes, been testing it in coworker mode. The thing that gets me isn't the automation, it's that it figures out what you actually meant when you said handle this for me. That's the shift.
+
+---
+
+[00:20:02]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Bilal writes, Claude is no longer just a tool that uses the computer, it operates inside it as a true execution layer.
+
+---
+
+[00:20:09]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+It can replicate everything a human does: mouse movements, keyboard input, screen interaction.
+
+---
+
+[00:20:14]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+It can open any application, navigate through it, and produce the exact output you want.
+
+---
+
+[00:20:19]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+This goes beyond APIs. This is full real-world system control.
+
+---
+
+[00:20:23]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Which means, from anywhere, you can control your devices and automate workflows end-to-end.
+
+---
+
+[00:20:29]
+Ad: No
+Speaker: Presenter
+Tone: neutral
+
+In terms of examples, a lot of people started fairly simply.
+
+---
+
+[00:20:32]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Gavin Purcell writes, okay, this is pretty cool. Just had it grab a photo off my desktop from afar. Dumb and simple, yes, but done in natural language with no weird setup.
+
+---
+
+[00:20:42]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Daniel Sim writes, I'm only posting about anything I haven't tried myself, so I saw the announcement that Claude Dispatch now controls your computer, and I simply asked it to open Twitter and like a Claude post. Done.
+
+---
+
+[00:20:54]
+Ad: No
+Speaker: Presenter
+Tone: serious
+
+This is getting more interesting and more dangerous by the minute.
+
+---
+
+[00:20:57]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Adit Sheth writes, this is the first time a mainstream AI product actually behaves like a junior ops hire that lives on your laptop.
+
+---
+
+[00:21:00]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Wowzer, this is a big deal for a lot of corporates who have custom crappy apps from 20 or 30 years ago. And summing it all up, Box's Aaron Levy argues that this is, to put it simply, a big deal.
+
+---
+
+[00:21:04]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+And Peter Gostev points out that this could be especially valuable for corporate stuck in legacy software that isn't going to port into AI ecosystems natively.
+
+---
+
+[00:21:10]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+In a long post on Twitter he writes, 'Computer use and the ability to write and run code on the fly are the ultimate primitives for agents to be able to take on more and more tasks in knowledge work. Most work requires hopping between multiple applications and working with broad sets of data in a workflow, and agents will need to be able to traverse these systems to be able to effectively automate any real work in the enterprise.'
+
+---
+
+[00:21:13]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+He writes, this is another domino to fall. Computer use of arbitrary apps, not just your browser.
+
+---
+
+[00:21:30]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+'Now we will have agents that are the equivalent of having an expert programmer or any number of them that can write code or use any API to automate whatever work you're doing. Agents will have access to either a user's computer and resources or their own sandbox to operate in and be able to pull together the tools necessary to perform the task at hand. This opens up the broadest set of agentic use cases.'
+
+---
+
+[00:21:50]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+'To be sure, there are going to be various hurdles around security, permissions and access control, identity challenges and more. For instance, should the agent always act on behalf of the user or should they have their own identity and limited set of access rights? How do you triage security events when historically volume of activity on a system is no longer a reliable signal of a security issue? How do you ensure the agent isn't going rogue or getting prompt injected to do something risky? All problems that need to get figured out.'
+
+---
+
+[00:22:14]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+'Then there's also lots of work needed to ensure software is set up to enable agents to operate with their tools in a headless fashion. This will be an uncomfortable reality for some incumbents and equally a welcome one for tools that historically have operated seamlessly via APIs and have business models to support this. Lots of change coming in the world of work agents and it's going to get pretty wild.'
+
+---
+
+[00:22:34]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Now we're already going pretty long, but I want to point out that this is not the end of what has been pushed over the last month. Running quickly through some of these second tier and quality of life type of announcements, one big complaint that lots of folks have had about Co-worker is that there wasn't a conception of a project. Now there is, which will make a huge difference for day-to-day functionality.
+
+---
+
+[00:22:52]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Also in March, the Claude code team launched code review, where as they put it, Claude dispatches a team of agents to hunt for bugs. This past month, the one million token context window actually became available generally for both Claude Opus and Claude Sonnet.
+
+---
+
+[00:23:02]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Y-Combinator's Gary Tan wrote, 'I underestimated how powerful Opus 3.5 with one million tokens is. Even last year we were absolutely hitting context limit problems constantly. One million tokens mean you can do much more complex analysis entirely in context. Claude code is so much better.'
+
+---
+
+[00:23:18]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Meanwhile, over in the main Claude app, Claude can now build interactive charts and diagrams and we also got upgrades for Claude for Excel and Claude for PowerPoint, including the ability to integrate them together.
+
+---
+
+[00:23:31]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+They write, 'When you've got more than one file open, Claude shares the full context of your conversation between them. Pull data from spreadsheets, build out tables and update a deck without re-explaining a step.'
+
+---
+
+[00:23:40]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Skills are also now available inside the Excel and PowerPoint add-ins, meaning that when your team has some standard workflow, like running a variance analysis or building a client deck, you can save that as a skill. Other people in your organization can then run it in one click from their own sidebar.
+
+---
+
+[00:23:55]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+For my free users out there, memory and connectors are now both available on the free plan.
+
+---
+
+[00:24:00]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+...and we also got a whole plugin marketplace for enterprise customers.
+
+---
+
+[00:24:03]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+One implication of this is that it's pushing a lot of people to think differently about just how productive a small team can be.
+
+---
+
+[00:24:10]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+Ethan Mollick again writes: 'The ability of the Claude team to learn from things like open Claude and implement features like this on a daily basis is a very strong argument that, for AI powered coding teams, a very different software development process is possible with large strategic implications.'
+
+---
+
+[00:24:25]
+Ad: No
+Speaker: Presenter
+Tone: thoughtful
+
+I think for most of us, though, it's just a big old checklist of things we need to try.
+
+---
+
+[00:24:30]
+Ad: No
+Speaker: Presenter
+Tone: informative
+
+So, to quickly sum up, we've got Computer Use, which allows Claude to control your computer, doing things even in non-native apps; Dispatch, which allows you to initiate sessions and orchestrate tasks from Claude Co-worker from your phone; Remote Control, which allows you to interact with Claude code while on the go; Channels, which allow you to port events impacting your software automatically into Claude code via channels like Telegram and Discord; and Scheduled Tasks, which allow you to have things happening in Co-worker or Claude code on a scheduled basis either locally or in the cloud.
+
+---
+
+[00:24:58]
+Ad: No
+Speaker: Presenter
+Tone: helpful
+
+Now, for those of you who want to keep track of this simply, you can go find this checklist with links to information about all these features at play.aidailybrief.ai.
+
+---
+
+[00:25:12]
+Ad: No
+Speaker: Presenter
+Tone: helpful
+
+So many episodes now have these little companion experiences that I'm going to just be putting them there. Again, that's play.aidailybrief.ai.
+
+---
+
+[00:25:21]
+Ad: No
+Speaker: Presenter
+Tone: happy
+
+For now, however, that is going to do it for this episode of the AI Daily Brief. I appreciate you listening or watching as always and go have some fun with Claude. Peace.
+
+---
+

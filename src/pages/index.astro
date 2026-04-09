@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Mastering Claude: March 2026">
+
+  <div class="hero">
+    <div class="hero-label">TheFocus.AI &middot; March 2026</div>
+    <h1>Mastering <em>Claude</em></h1>
+    <p class="hero-subtitle">
+      Claude isn't just a chatbot anymore. It's an always-on execution layer that controls
+      your computer, responds to events, and runs on a schedule &mdash; all wired together
+      through MCP. Here's how to actually use all of it.
+    </p>
+    <div class="hero-meta">
+      <span>8 chapters</span>
+      <span>March 2026</span>
+      <span>Will Schenk</span>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card s-accent"><div class="stat-num">5</div><div class="stat-label">New Features</div></div>
+    <div class="stat-card s-green"><div class="stat-num">1M</div><div class="stat-label">Token Context</div></div>
+    <div class="stat-card s-yellow"><div class="stat-num">L0&rarr;L5</div><div class="stat-label">Maturity Path</div></div>
+    <div class="stat-card s-accent"><div class="stat-num">MCP</div><div class="stat-label">Connective Tissue</div></div>
+  </div>
+
+  <section>
+    <div class="section-num">The AI Maturity Framework</div>
+    <h2>Where are you?</h2>
+    <p class="body-text">
+      93% of AI projects stall &mdash; not because the pilots fail, but because there's no
+      organizational foundation to build on. Most organizations are stuck in <strong>Pilot
+      Purgatory</strong>: individuals experimenting, getting real value, but nothing shared,
+      nothing compounding.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Level</th><th>Name</th><th>Your Organization...</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>L0</strong></td><td>Tribal</td><td>Knowledge lives in people's heads</td></tr>
+        <tr><td><strong>L1</strong></td><td>Experimenting</td><td>Individual tools, nothing shared</td></tr>
+        <tr><td><strong>L2</strong></td><td>Legible</td><td>Can describe its own work</td></tr>
+        <tr><td><strong>L3</strong></td><td>Knowledgeable</td><td>Knows what it knows</td></tr>
+        <tr><td><strong>L4</strong></td><td>Adaptive</td><td>System brings insights to you</td></tr>
+        <tr><td><strong>L5</strong></td><td>Self-Improving</td><td>System learns from every interaction</td></tr>
+      </tbody>
+    </table>
+    <p class="body-text">
+      This book walks you through each transition with real tools, real code, and real
+      deployments. Each chapter maps to a maturity level transition.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-num">Chapters</div>
+    <h2>Table of Contents</h2>
+    <ul class="chapter-list">
+      {chapters.map((ch) => (
+        <li>
+          <a href={`/${ch.id}/`}>
+            <span class="ch-num">{ch.data.num}</span>
+            <div>
+              <span class="ch-title">{ch.data.title}</span>
+              <span class="level-badge">{ch.data.level}</span>
+              <span class="ch-desc">{ch.data.description}</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-num">About</div>
+    <h2>Who this is for</h2>
+    <p class="body-text">
+      Founders, CEOs, product leaders, and their teams who are using Claude individually
+      and want to make it compound. You don't need to be a developer, but you should be
+      comfortable in a terminal. Each chapter is standalone &mdash; start wherever your
+      maturity level puts you.
+    </p>
+    <p class="body-text">
+      This is the practical companion to the
+      <a href="https://thefocus.ai" style="color: var(--accent);">TheFocus.AI</a>
+      engagement model. We help organizations move from AI pilots to production systems.
+    </p>
+    <div style="margin-top: 2rem; font-family: var(--mono); font-size: 0.85rem; color: var(--ink-faint);">
+      hey@thefocus.ai &middot; thefocus.ai
+    </div>
+  </section>
+
+</BaseLayout>

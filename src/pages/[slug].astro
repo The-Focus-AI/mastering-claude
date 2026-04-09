@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChapterNav from '../components/ChapterNav.astro';
+import BookTOC from '../components/BookTOC.astro';
+
+export async function getStaticPaths() {
+  const chapters = await getCollection('chapters');
+  const sorted = chapters.sort((a, b) => a.data.order - b.data.order);
+  return sorted.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, chapters: sorted.map(c => ({ id: c.id, data: { num: c.data.num, title: c.data.title, level: c.data.level, order: c.data.order } })) },
+  }));
+}
+
+const { entry, chapters } = Astro.props;
+const { Content } = await render(entry);
+---
+<BaseLayout title={`${entry.data.num} — ${entry.data.title} | Mastering Claude`}>
+
+<BookTOC chapters={chapters} currentSlug={entry.id} />
+
+<div class="hero">
+  <div class="hero-label">Chapter {entry.data.num} &middot; {entry.data.level}</div>
+  <h1><Fragment set:html={entry.data.titleHtml} /></h1>
+  <p class="hero-subtitle"><Fragment set:html={entry.data.subtitle} /></p>
+</div>
+
+<div class="chapter-content">
+  <Content />
+</div>
+
+<ChapterNav currentSlug={entry.id} />
+
+</BaseLayout>
