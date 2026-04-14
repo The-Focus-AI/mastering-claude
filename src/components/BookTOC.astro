@@ -31,7 +31,7 @@ const currentChapter = sorted.find(c => c.id === currentSlug);
 
 <nav class="book-toc" id="book-toc">
   <div class="toc-header">
-    <a href="/" class="toc-book-title">Mastering Claude</a>
+    <a href={import.meta.env.BASE_URL} class="toc-book-title">The Org Age of AI</a>
   </div>
 
   <div class="toc-progress">
@@ -43,7 +43,7 @@ const currentChapter = sorted.find(c => c.id === currentSlug);
       const isCurrent = ch.id === currentSlug;
       return (
         <li class:list={["toc-chapter", { "is-current": isCurrent }]}>
-          <a href={`/${ch.id}/`} class="toc-chapter-link">
+          <a href={`${import.meta.env.BASE_URL}${ch.id}/`} class="toc-chapter-link">
             <span class="toc-ch-num">{ch.data.num}</span>
             <span class="toc-ch-title">{ch.data.title}</span>
             <span class="toc-ch-level">{ch.data.level}</span>

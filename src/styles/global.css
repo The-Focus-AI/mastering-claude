@@ -216,6 +216,19 @@ td {
   letter-spacing: 0.08em;
   color: var(--ink-light);
 }
+.stat-desc {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+.stat-chapters {
+  font-size: 0.7rem;
+  font-family: var(--mono);
+  color: var(--ink-faint);
+  margin-top: 0.5rem;
+  letter-spacing: 0.03em;
+}
 .s-green .stat-num { color: var(--green); }
 .s-accent .stat-num { color: var(--accent); }
 .s-yellow .stat-num { color: var(--yellow); }
@@ -280,6 +293,98 @@ td {
   display: block;
 }
 
+/* Chapter Sub-sections (TOC detail) */
+.ch-sections {
+  list-style: none;
+  padding: 0 0 0.75rem 2.5rem;
+  margin: 0;
+  border-left: 2px solid var(--border);
+  margin-left: 0.5rem;
+}
+.ch-section {
+  padding: 0.25rem 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.ch-section-title {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  line-height: 1.4;
+}
+.ch-section--exercise .ch-section-title {
+  color: var(--ink);
+}
+.ch-section-tool {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--ink-faint);
+  background: var(--bg-alt);
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.ch-section-badge {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: var(--green-bg);
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Transition Groups */
+.transition-group {
+  margin-bottom: 2rem;
+}
+.transition-group:last-child {
+  margin-bottom: 0;
+}
+.transition-group-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1rem 0 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+.transition-group-num {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.transition-group-name {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+.transition-group-question {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  margin-top: 0.15rem;
+}
+.transition-group .chapter-list {
+  margin: 0;
+}
+
+/* About Content */
+.about-content p {
+  max-width: 680px;
+  margin-bottom: 1.25rem;
+  line-height: 1.8;
+}
+.about-content a {
+  color: var(--accent);
+}
+
 /* Level Badge */
 .level-badge {
   display: inline-block;
@@ -293,6 +398,34 @@ td {
   color: var(--ink-light);
   border: 1px solid var(--border);
   margin-left: 0.75rem;
+}
+
+/* Audience Badge */
+.audience-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  background: var(--green-bg);
+  color: var(--green);
+  margin-left: 0.5rem;
+}
+
+/* Audience tag in transition stat cards */
+.stat-audience {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--green-bg);
+  color: var(--green);
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  margin-top: 0.5rem;
+  display: inline-block;
 }
 
 /* Callout boxes */
@@ -311,6 +444,19 @@ td {
   color: var(--accent);
   margin-bottom: 0.5rem;
   font-weight: 500;
+}
+
+/* Exercise callout variant — green accent for "Try This" blocks */
+.exercise {
+  background: var(--green-bg);
+  border: 1px solid var(--green);
+  border-left: 4px solid var(--green);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.exercise .callout-label {
+  color: var(--green);
 }
 
 /* Chapter Content — styles for markdown-rendered chapter bodies */

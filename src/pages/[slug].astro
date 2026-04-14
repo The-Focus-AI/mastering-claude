@@ -9,7 +9,7 @@ export async function getStaticPaths() {
   const sorted = chapters.sort((a, b) => a.data.order - b.data.order);
   return sorted.map((entry) => ({
     params: { slug: entry.id },
-    props: { entry, chapters: sorted.map(c => ({ id: c.id, data: { num: c.data.num, title: c.data.title, level: c.data.level, order: c.data.order } })) },
+    props: { entry, chapters: sorted.map(c => ({ id: c.id, data: { num: c.data.num, title: c.data.title, level: c.data.level, audience: c.data.audience, order: c.data.order } })) },
   }));
 }
 
@@ -21,7 +21,10 @@ const { Content } = await render(entry);
 <BookTOC chapters={chapters} currentSlug={entry.id} />
 
 <div class="hero">
-  <div class="hero-label">Chapter {entry.data.num} &middot; {entry.data.level}</div>
+  <div class="hero-label">
+    Chapter {entry.data.num} &middot; {entry.data.level}
+    {entry.data.audience && <span> &middot; {entry.data.audience}</span>}
+  </div>
   <h1><Fragment set:html={entry.data.titleHtml} /></h1>
   <p class="hero-subtitle"><Fragment set:html={entry.data.subtitle} /></p>
 </div>

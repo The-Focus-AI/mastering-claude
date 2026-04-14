@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "Claude isn't just a chatbot anymore. It's an always-on execution layer." } = Astro.props;
+const { title, description = "A course on navigating the four transitions from scattered AI use to compound organizational systems." } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -15,7 +15,7 @@ const { title, description = "Claude isn't just a chatbot anymore. It's an alway
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link

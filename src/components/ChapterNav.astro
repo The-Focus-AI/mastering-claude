@@ -5,6 +5,7 @@ interface Props {
   currentSlug: string;
 }
 
+const base = import.meta.env.BASE_URL;
 const allChapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
 const { currentSlug } = Astro.props;
 const currentIndex = allChapters.findIndex(c => c.id === currentSlug);
@@ -14,19 +15,19 @@ const next = currentIndex < allChapters.length - 1 ? allChapters[currentIndex + 
 <nav class="chapter-nav">
   <div>
     {prev ? (
-      <a class="prev" href={`/${prev.id}/`}>{prev.data.title}</a>
+      <a class="prev" href={`${base}${prev.id}/`}>{prev.data.title}</a>
     ) : (
-      <a class="prev" href="/">Index</a>
+      <a class="prev" href={base}>Index</a>
     )}
   </div>
   <div>
-    <a href="/" style="color: var(--ink-faint); text-decoration: none;">Index</a>
+    <a href={base} style="color: var(--ink-faint); text-decoration: none;">Index</a>
   </div>
   <div>
     {next ? (
-      <a class="next" href={`/${next.id}/`}>{next.data.title}</a>
+      <a class="next" href={`${base}${next.id}/`}>{next.data.title}</a>
     ) : (
-      <a href="/" style="color: var(--ink-faint); text-decoration: none;">End</a>
+      <a href={base} style="color: var(--ink-faint); text-decoration: none;">End</a>
     )}
   </div>
 </nav>

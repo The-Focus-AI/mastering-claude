@@ -1,0 +1,107 @@
+---
+title: "The Org Age of AI"
+description: "A practical guide to thinking about AI — from your first hands-on exercise to compound production systems."
+heroLabel: "TheFocus.AI · 2026"
+heroTitle: "The Org Age of AI"
+heroTitleHtml: 'The Org Age of <em>AI</em>'
+heroSubtitle: "A hands-on guide to building intelligence into how your organization actually works."
+heroMeta:
+  - "8 chapters"
+  - "27 exercises"
+  - "Will Schenk"
+introLabel: "Why This Exists"
+introTitle: "You don't need a bigger model. You need a smarter operation."
+introBody:
+  - "Most AI advice starts with the technology. This starts with your work. The invoices you process, the reports you check every morning, the rules that live in one person's head. The stuff a COO worries about — not what model to pick, but how to make the organization run better."
+  - "Every chapter gives you something to do right now. Open Claude, ask a real question, see where it breaks. Dictate your rules on your phone while walking through the warehouse. Drop a spreadsheet into Co-work and watch it find errors you missed. Install a tool, connect your data, set up a schedule. By the end, you've built a system that categorizes transactions, processes invoices, flags anomalies, and improves every time you correct it."
+  - "The running example is Cornwall Market — a grocery store and bakery with fifteen suppliers, manual invoice processing, and categorization rules that live entirely in the owner's head. If that sounds familiar, you're in the right place. If your version is a law firm, a construction company, or a SaaS team — the pattern is identical. Undocumented knowledge, manual data entry, tribal expertise that doesn't scale."
+  - "This is not a prompting guide. It's a build guide. Each chapter introduces a new tool, gives you exercises with expected outcomes, and connects what you build to everything you've already built. The pieces compound. That's the whole point."
+transitionsLabel: "The Four Transitions"
+transitionsTitle: "The path from tribal knowledge to compound systems"
+transitionsIntro: "Four transitions. Each builds on the one before. The early ones are things anyone can try — describe how you work, connect your tools. The later ones get deeper. Start where you are."
+transitions:
+  - num: 1
+    name: "Making the Org Legible"
+    question: "Can the company describe its own work to a machine?"
+    chapters: "Ch 01–02 · Skills"
+    color: "s-accent"
+    audienceTag: "Everyone"
+    depthLabel: "Foundations"
+  - num: 2
+    name: "Trusting Your Own Data"
+    question: "Can people act on what the system tells them?"
+    chapters: "Ch 03 · MCP"
+    color: "s-green"
+    audienceTag: "Teams"
+    depthLabel: "Integration"
+  - num: 3
+    name: "The System Starts Acting"
+    question: "Does the system surface insights before being asked?"
+    chapters: "Ch 04–06 · Dispatch, Channels, Computer Use"
+    color: "s-yellow"
+    audienceTag: "Integrators"
+    depthLabel: "Delegation"
+  - num: 4
+    name: "The System Changes the Org"
+    question: "Does the system learn from its own operation?"
+    chapters: "Ch 07–08 · Habitats, Evals"
+    color: "s-accent"
+    audienceTag: "Builders"
+    depthLabel: "Production"
+maturityLabel: "Where Are You?"
+maturityTitle: "The AI Maturity Framework"
+maturityIntro: "Most teams are at L0 or L1 — and that's fine. This course starts there. The first two chapters are about making the jump to L2: describing your work in a way machines can follow. Everything else builds from that foundation."
+maturityLevels:
+  - level: "L0"
+    name: "Tribal"
+    description: "Runs on tacit knowledge and habit. Processes live in people's heads."
+  - level: "L1"
+    name: "Experimenting"
+    description: "Uses AI individually. Nothing shared, nothing compounding."
+  - level: "L2"
+    name: "Legible"
+    description: "Can describe its own work to a machine. Tribal knowledge becomes shareable instructions."
+  - level: "L3"
+    name: "Knowledgeable"
+    description: "Knows what it knows. Proprietary data is connected with verification infrastructure."
+  - level: "L4"
+    name: "Adaptive"
+    description: "System surfaces insights before being asked. Delegation tools are in place."
+  - level: "L5"
+    name: "Self-Improving"
+    description: "System learns from every interaction. Eval and feedback loops close the circle."
+tracksLabel: "How to Read This"
+tracksTitle: "Start accessible, go as deep as you want"
+tracks:
+  - num: "Depth 1"
+    name: "Foundations"
+    description: "Chapters 01–02. No code required. Write your first skill. Understand where your org sits. Exercises anyone can try today."
+    color: "s-green"
+  - num: "Depth 2"
+    name: "Integration"
+    description: "Chapters 03–04. Connect real data. Start delegating. Leaders and builders both benefit — from different angles."
+    color: "s-green"
+  - num: "Depth 3"
+    name: "Delegation"
+    description: "Chapters 05–06. The system acts on what it sees. Channels, schedules, Computer Use. Real automation."
+    color: "s-yellow"
+  - num: "Depth 4"
+    name: "Production"
+    description: "Chapters 07–08. Habitats, evals, compound systems. For teams building production agent infrastructure."
+    color: "s-yellow"
+chaptersLabel: "Chapters"
+chaptersTitle: "Table of Contents"
+aboutLabel: "About"
+aboutTitle: "Who this is for"
+contactEmail: "hey@thefocus.ai"
+contactUrl: "https://thefocus.ai"
+contactUrlLabel: "thefocus.ai"
+---
+
+Anyone trying to figure out what AI means for how they work. You don't need to be a developer. You don't need to be a CEO. The first two chapters are for everyone — hands-on exercises, no code required.
+
+As the course progresses, the material gets more specialized: connecting data, building delegation, running production agents. Start wherever you are. If you've never written a skill, start at Chapter 01. If you're already integrating tools, jump to Chapter 03. If you're building compound systems, go to Chapter 07.
+
+Based on real deployments at bookkeeping firms, construction companies, media analytics, financial services, and Tezlab. These aren't hypothetical patterns.
+
+For implementation, we help you directly — workshop, consulting, or hands-on build. This is the companion material for a [TheFocus.AI](https://thefocus.ai) engagement.
